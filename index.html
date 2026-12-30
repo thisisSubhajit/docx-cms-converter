@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Docx → CMS HTML</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23ea580c'%3E%3Crect width='24' height='24' rx='6'/%3E%3Cpath d='M14 5H8a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V9z' fill='none' stroke='%23fff' stroke-width='2'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+          <polyline points="14 2 14 8 20 8"/>
+          <polyline points="9 15 11 17 15 13"/>
+        </svg>
+      </div>
+      <h1>Docx → CMS HTML</h1>
+      <nav class="mode-switch" aria-label="Article type">
+        <a class="mode-link active" href="index.html">News</a>
+        <a class="mode-link" href="silo.html">Silo</a>
+      </nav>
+    </div>
+
+    <div class="topbar-actions">
+      <label class="btn btn-secondary" for="fileInput">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+        <span>Open .docx</span>
+        <input type="file" id="fileInput" accept=".docx" hidden />
+      </label>
+      <button id="toggleSettingsBtn" class="btn btn-ghost" type="button" aria-haspopup="dialog" aria-controls="settingsPanel">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        <span>Settings</span>
+      </button>
+      <span class="divider" aria-hidden="true"></span>
+      <button id="downloadImagesBtn" class="btn btn-secondary" type="button" disabled>Images (.zip)</button>
+      <button id="downloadAllBtn" class="btn btn-secondary" type="button" disabled>Bundle (.zip)</button>
+      <button id="copyHtmlBtn" class="btn btn-primary" type="button" disabled>Copy HTML</button>
+    </div>
+  </header>
+
+  <main class="main-wrap">
+    <section id="dropzoneSection" class="dropzone-section">
+      <div id="dropzone" class="dropzone" tabindex="0">
+        <div class="dropzone-icon" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <polyline points="17 8 12 3 7 8"/>
+            <line x1="12" y1="3" x2="12" y2="15"/>
+          </svg>
+        </div>
+        <h2>Drop .docx or browse</h2>
+        <label class="btn btn-primary btn-lg" for="fileInputEmpty">Choose .docx File</label>
+        <input type="file" id="fileInputEmpty" accept=".docx" hidden />
+        <div class="privacy-badge">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          <span>Runs locally in browser</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="workspaceSection" class="workspace hidden">
+      <div class="meta-bar">
+        <div class="title-block">
+          <div class="meta-top-line">
+            <span class="meta-label">Detected H1</span>
+            <span id="fileNameBadge" class="file-name-badge"></span>
+            <span class="drop-hint">Drop new .docx anywhere</span>
+          </div>
+          <div class="title-row">
+            <strong id="detectedTitle" class="detected-title">—</strong>
+            <button id="copyTitleBtn" class="btn btn-ghost btn-xs" type="button">Copy Title</button>
+          </div>
+        </div>
+        <div class="stats-row" id="statsRow"></div>
+      </div>
+
+      <div id="warningsBar" class="warnings-bar hidden">
+        <span id="warningsText"></span>
+        <label id="examIdWrap" class="exam-id-wrap hidden">
+          <span>Exam ID:</span>
+          <input id="examIdInput" type="text" placeholder="e.g. 734" />
+        </label>
+      </div>
+
+      <div class="split-panes">
+        <div class="pane">
+          <div class="pane-header">
+            <div class="tabs">
+              <button class="tab active" data-tab="preview" type="button">Live Preview</button>
+              <button class="tab" data-tab="images" type="button">Images (<span id="imagesTabCount">0</span>)</button>
+            </div>
+          </div>
+
+          <div id="previewTab" class="tab-body preview-scroll">
+            <article id="previewContent" class="cms-preview"></article>
+          </div>
+
+          <div id="imagesTab" class="tab-body images-scroll hidden">
+            <div id="imagesList" class="images-grid"></div>
+          </div>
+        </div>
+
+        <div class="pane pane-code">
+          <div class="pane-header">
+            <div class="pane-title-group">
+              <span class="pane-title">Generated HTML</span>
+              <span id="htmlStatsLabel" class="muted-meta"></span>
+            </div>
+            <div class="pane-actions">
+              <button id="downloadHtmlBtn" class="btn btn-ghost btn-sm" type="button">Download .html</button>
+              <button id="copyHtmlBtn2" class="btn btn-primary btn-sm" type="button">Copy HTML</button>
+            </div>
+          </div>
+          <textarea id="htmlOutput" class="code-output" spellcheck="false"></textarea>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="settingsPanel" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="settingsModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="settingsModalTitle">Settings</h2>
+        <button id="closeSettingsBtn" class="btn btn-ghost btn-xs" type="button" aria-label="Close settings">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="settings-grid">
+          <label class="field">
+            <span>Image Base URL</span>
+            <input id="optImageBaseUrl" type="text" placeholder="https://image-static.collegedunia.com/public/image" />
+          </label>
+          <label class="field">
+            <span>Internal Domains (comma-separated)</span>
+            <input id="optInternalDomains" type="text" placeholder="collegedunia.com" />
+          </label>
+          <label class="field">
+            <span>Preview URL to Rewrite</span>
+            <input id="optPreviewBaseUrl" type="text" placeholder="https://html.onlineviewer.net" />
+          </label>
+          <label class="field">
+            <span>Target Site Base URL</span>
+            <input id="optSiteBaseUrl" type="text" placeholder="https://collegedunia.com" />
+          </label>
+          <label class="field field-sm">
+            <span>Max Image Width (px)</span>
+            <input id="optMaxWidth" type="number" min="200" max="4000" step="10" />
+          </label>
+        </div>
+        <div class="settings-toggles">
+          <label class="checkbox-label">
+            <input id="optExcludeTopH1" type="checkbox" />
+            <span>Exclude top H1</span>
+          </label>
+          <label class="checkbox-label">
+            <input id="optStripHeadingBold" type="checkbox" />
+            <span>Strip &lt;b&gt; in &lt;h2&gt;</span>
+          </label>
+          <label class="checkbox-label">
+            <input id="optAddHeadingIds" type="checkbox" />
+            <span>Add id="..." to &lt;h2&gt;</span>
+          </label>
+          <label class="checkbox-label">
+            <input id="optAutoStyleCta" type="checkbox" />
+            <span>Auto-style CTA links</span>
+          </label>
+          <label class="checkbox-label">
+            <input id="optAppendImageKit" type="checkbox" />
+            <span>Append ImageKit ?tr= params</span>
+          </label>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button id="resetSettingsBtn" class="btn btn-ghost btn-sm" type="button">Reset defaults</button>
+        <button id="doneSettingsBtn" class="btn btn-primary btn-sm" type="button">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="loadingOverlay" class="loading-overlay hidden" role="status" aria-live="polite">
+    <div class="loading-pill">
+      <span class="spinner" aria-hidden="true"></span>
+      <span id="loadingText">Converting .docx…</span>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="src/zip.js"></script>
+  <script src="src/docxParser.js"></script>
+  <script src="src/htmlConverter.js"></script>
+  <script src="src/app.js"></script>
+</body>
+</html>
